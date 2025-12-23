@@ -1,0 +1,316 @@
+/* Global Styles */
+:root {
+    --primary-color: #4A90E2;
+    --primary-hover: #357ABD;
+    --background-color: #2c3e50;
+    --surface-color: #34495e;
+    --text-color: #ecf0f1;
+    --text-secondary-color: #bdc3c7;
+    --border-color: #2c3e50;
+    --error-color: #e74c3c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+#app-container {
+    display: flex;
+    height: 100vh;
+}
+
+#map {
+    flex: 1;
+    height: 100%;
+    background-color: #1a2632;
+}
+
+#side-panel {
+    width: 380px;
+    background-color: var(--surface-color);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+}
+
+#panel-content {
+    padding: 25px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.panel-section {
+    display: none;
+}
+
+.panel-section.active {
+    display: block;
+}
+
+.panel-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-header h1 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.panel-header p {
+    font-size: 1rem;
+    color: var(--text-secondary-color);
+    text-align: center;
+}
+
+
+/* Input Group */
+.input-group {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    flex: 1;
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 14px;
+    font-size: 1rem;
+    border-radius: 8px 0 0 8px;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.3);
+}
+
+.btn {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 0 8px 8px 0;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.resend-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Dashboard */
+#dashboardSection .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-profile {
+    font-weight: 600;
+}
+
+.user-location {
+    padding: 10px 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary-color);
+}
+
+.btn-logout {
+    background: transparent;
+    color: var(--text-secondary-color);
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.location-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.sharing-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Contacts */
+.contacts-management h2 {
+    color: var(--text-color);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.add-contact {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+#newContactPhone {
+    flex: 1;
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 12px;
+    font-size: 0.9rem;
+    border-radius: 8px 0 0 8px;
+}
+
+.add-contact .btn-primary {
+    border-radius: 0 8px 8px 0;
+    font-size: 1.2rem;
+    padding: 8px 16px;
+}
+
+.contacts-list {
+    max-height: calc(100vh - 350px);
+    overflow-y: auto;
+}
+
+.contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.contact-item:hover {
+    background-color: #3a5067;
+}
+
+.contact-info .contact-phone {
+    font-weight: 600;
+}
+
+.contact-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary-color);
+}
+
+/* General button styles */
+.btn-secondary {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--primary-color);
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 2000;
+    transition: opacity 0.3s, transform 0.3s;
+}
+.hidden{
+  display:none;
+}
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.toggle-switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+  border-radius: 28px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--primary-color);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--primary-color);
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(22px);
+  -ms-transform: translateX(22px);
+  transform: translateX(22px);
+}
+@media (max-width: 768px) {
+    #side-panel {
+        width: 100%;
+        height: 40%;
+        position: absolute;
+        bottom: 0;
+        box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+    }
+    #map {
+        height: 60%;
+    }
+    #app-container {
+        flex-direction: column-reverse;
+    }
+}

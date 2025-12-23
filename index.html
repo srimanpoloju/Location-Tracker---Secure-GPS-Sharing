@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Tracker - Live GPS Sharing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        <div id="map"></div>
+        <div id="side-panel">
+            <div id="panel-content">
+                <!-- Login Section -->
+                <div id="loginSection" class="panel-section active">
+                    <div class="panel-header">
+                        <h1>📍 Location Tracker</h1>
+                        <p>Share your location securely</p>
+                    </div>
+                    <div id="phoneInputForm">
+                        <div class="input-group">
+                            <input type="tel" id="phoneNumber" placeholder="Enter your phone number">
+                            <button onclick="sendOTP()" class="btn btn-primary">Continue</button>
+                        </div>
+                    </div>
+                    <div id="otpForm" class="hidden">
+                         <div class="input-group">
+                            <input type="text" id="otpCode" placeholder="Enter OTP">
+                            <button onclick="verifyOTP()" class="btn btn-primary">Verify</button>
+                        </div>
+                        <a href="#" onclick="resendOTP()" class="resend-link">Resend OTP</a>
+                    </div>
+                </div>
+
+                <!-- Dashboard Section -->
+                <div id="dashboardSection" class="panel-section">
+                    <div class="panel-header">
+                        <div class="user-profile">
+                            <span id="userPhone"></span>
+                        </div>
+                        <button onclick="logout()" class="btn-logout">Logout</button>
+                    </div>
+                    <div id="userLocation" class="user-location"></div>
+                    <div class="location-controls">
+                        <div class="sharing-toggle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="sharingEnabled" onchange="toggleSharing()">
+                                <span class="slider"></span>
+                            </label>
+                            <span>Share My Location</span>
+                        </div>
+                         <button onclick="requestLocationPermission()" class="btn btn-secondary">
+                            My Location
+                        </button>
+                    </div>
+                    <div class="contacts-management">
+                        <h2>Contacts</h2>
+                        <div class="add-contact">
+                            <input type="tel" id="newContactPhone" placeholder="Add contact phone">
+                            <button onclick="addContact()" class="btn btn-primary">+</button>
+                        </div>
+                        <div id="contactsList" class="contacts-list">
+                            <!-- Contact items will be here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification hidden"></div>
+
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+    <script src="location.js"></script>
+    <script src="contacts.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>
